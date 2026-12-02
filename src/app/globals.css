@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ultron-bg: #030407;
+  --color-ultron-panel: #080b12;
+  --color-ultron-red: #ff3046;
+  --color-ultron-cyan: #00f0ff;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #030407;
+  --red: #ff3046;
+  --cyan: #00f0ff;
+}
+
+html,
+body {
+  background-color: #030407;
+  color: #eef2f8;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hud-grid {
+  background-image:
+    radial-gradient(circle at 50% 24%, rgba(255, 48, 70, 0.14), transparent 52%),
+    radial-gradient(circle at 80% 10%, rgba(0, 240, 255, 0.08), transparent 40%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+}
+
+.glass-panel {
+  background: linear-gradient(180deg, rgba(14, 18, 28, 0.85), rgba(7, 9, 15, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(14px);
+}
+
+.red-glow {
+  box-shadow:
+    0 0 24px rgba(255, 48, 70, 0.35),
+    0 0 60px rgba(255, 48, 70, 0.14);
+}
+
+.cyan-glow {
+  box-shadow:
+    0 0 20px rgba(0, 240, 255, 0.25),
+    0 0 48px rgba(0, 240, 255, 0.08);
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes corePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+}
+
+@keyframes rippleExpand {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 24s linear infinite;
+}
+
+.animate-spin-fast {
+  animation: spinSlow 3.5s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spinReverse 18s linear infinite;
+}
+
+.animate-core-pulse {
+  animation: corePulse 2.8s ease-in-out infinite;
+}
+
+.animate-ripple {
+  animation: rippleExpand 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 48, 70, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 48, 70, 0.65);
+}
